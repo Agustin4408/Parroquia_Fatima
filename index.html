@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parroquia Nuestra Señora de Fátima | Sitio Oficial</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CONFIGURACIÓN DE DISEÑO --- */
+        :root {
+            --gold-mute: #C5A059;
+            --deep-slate: #2C3E50;
+            --warm-white: #F9F8F4;
+            --pure-white: #FFFFFF;
+            --charcoal: #1A1A1A;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            --shadow-premium: 0 15px 35px rgba(0,0,0,0.08);
+            --radius-soft: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--deep-slate);
+            background-color: var(--pure-white);
+            line-height: 1.8;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--deep-slate);
+            letter-spacing: -0.5px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+        .section-padding { padding: 100px 0; }
+        
+        /* Títulos */
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .sub-title {
+            display: block; font-family: var(--font-body); text-transform: uppercase;
+            letter-spacing: 3px; font-size: 0.8rem; color: var(--gold-mute); font-weight: 500; margin-bottom: 10px;
+        }
+        .section-header h2 { font-size: 2.8rem; position: relative; display: inline-block; }
+        .section-header h2::after {
+            content: '❖'; display: block; text-align: center; font-size: 1rem; color: var(--gold-mute); margin-top: 15px; opacity: 0.6;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 14px 35px; background-color: var(--deep-slate);
+            color: var(--pure-white); font-weight: 500; letter-spacing: 1px;
+            border: 2px solid var(--deep-slate); cursor: pointer; font-size: 0.9rem; text-transform: uppercase;
+            border-radius: 4px; transition: 0.3s;
+        }
+        .btn:hover { background-color: transparent; color: var(--deep-slate); }
+        
+        .btn-whatsapp {
+            background-color: #25D366; border-color: #25D366; color: #fff;
+        }
+        .btn-whatsapp:hover {
+            background-color: transparent; color: #25D366;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--pure-white); padding: 20px 0; position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700;
+            color: var(--deep-slate); display: flex; align-items: center; gap: 10px; z-index: 1001;
+        }
+        .logo i { color: var(--gold-mute); font-size: 1.6rem; }
+        
+        .nav-menu { display: flex; gap: 35px; }
+        .nav-link {
+            font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; position: relative; padding: 5px 0;
+        }
+        .nav-link::before {
+            content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 2px; background: var(--gold-mute); transition: 0.4s;
+        }
+        .nav-link:hover::before { width: 100%; left: 0; }
+
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--deep-slate); z-index: 1001; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 100px 0 150px; background-color: var(--warm-white);
+            background-image: radial-gradient(var(--gold-mute) 0.5px, transparent 0.5px); background-size: 25px 25px;
+            overflow: hidden;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 60px; }
+        
+        .hero-text h1 { font-size: 3.8rem; line-height: 1.1; margin-bottom: 25px; }
+        .lead-text { font-size: 1.15rem; color: #666; margin-bottom: 40px; max-width: 90%; }
+        
+        .hero-img {
+            width: 100%; height: 500px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 8px solid var(--pure-white); box-shadow: var(--shadow-premium); position: relative; z-index: 2;
+        }
+
+        /* --- TARJETAS FLOTANTES --- */
+        .floating-cards-section { margin-top: -80px; position: relative; z-index: 10; padding-bottom: 80px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .info-card {
+            background: var(--pure-white); padding: 40px 30px; border-radius: var(--radius-soft);
+            box-shadow: var(--shadow-premium); text-align: center; transition: 0.4s; border-top: 4px solid transparent;
+        }
+        .info-card:hover { transform: translateY(-10px); border-top-color: var(--gold-mute); }
+        .card-icon-box {
+            width: 60px; height: 60px; margin: 0 auto 20px; background: var(--warm-white); color: var(--gold-mute);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+        }
+
+        /* --- SACRAMENTOS --- */
+        .accordion-section { background: var(--pure-white); }
+        .accordion-container { max-width: 800px; margin: 0 auto; }
+        .acc-item { border-bottom: 1px solid #eee; margin-bottom: 10px; }
+        .acc-header {
+            width: 100%; padding: 20px 25px; background: var(--warm-white); border: none; text-align: left; 
+            font-family: var(--font-heading); font-size: 1.2rem; font-weight: 600; color: var(--deep-slate); 
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center; 
+            transition: 0.3s; border-radius: 8px;
+        }
+        .acc-header.active { background: var(--deep-slate); color: var(--gold-mute); }
+        .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; background: var(--pure-white); }
+        .acc-content { padding: 30px; color: #666; border-left: 3px solid var(--gold-mute); }
+
+        /* --- NOTICIAS --- */
+        .news-section { background-color: var(--warm-white); }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        
+        .news-card {
+            background: var(--pure-white); border-radius: var(--radius-soft); overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.4s;
+        }
+        .news-card:hover { transform: translateY(-10px); }
+        
+        .news-img {
+            height: 220px; position: relative; background-size: cover; background-position: center;
+        }
+        .news-date {
+            position: absolute; top: 15px; left: 15px; background: var(--pure-white);
+            padding: 5px 12px; border-radius: 4px; text-align: center; font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); line-height: 1.1; font-size: 0.9rem;
+        }
+        .news-date span { display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--gold-mute); }
+        
+        .news-body { padding: 25px; }
+        .news-tag {
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold-mute); font-weight: 600;
+        }
+        .news-body h3 { font-size: 1.3rem; margin: 10px 0; font-family: var(--font-heading); }
+        .news-link {
+            font-weight: 600; color: var(--deep-slate); font-size: 0.9rem; border-bottom: 2px solid var(--gold-mute);
+        }
+
+        /* --- FOOTER --- */
+        footer { background: var(--charcoal); color: #999; padding: 70px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+        .footer-brand h2 { color: var(--pure-white); margin-bottom: 20px; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-bottom { border-top: 1px solid #333; padding-top: 25px; text-align: center; font-size: 0.85rem; }
+
+        /* --- BOTÓN SUBIR --- */
+        #backToTopBtn {
+            position: fixed; bottom: 30px; right: 30px; width: 45px; height: 45px; background: var(--deep-slate);
+            color: var(--gold-mute); border: none; border-radius: 50%; cursor: pointer; display: none;
+            align-items: center; justify-content: center; transition: 0.3s; z-index: 999;
+        }
+
+        /* RESPONSIVE MEDIA QUERIES */
+        @media (max-width: 992px) {
+            .hero-text h1 { font-size: 3rem; }
+            .hero-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .hero-img { order: 1; height: 350px; margin: 0 auto; } 
+            .hero-text { order: 2; margin-bottom: 20px; }
+            .lead-text { margin: 0 auto 30px; }
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-menu {
+                position: fixed; top: 0; left: -100%; width: 100%; height: 100vh;
+                background-color: var(--pure-white); flex-direction: column; justify-content: center;
+                align-items: center; transition: 0.4s ease-in-out; z-index: 1000;
+            }
+            .nav-menu.active { left: 0; }
+            .nav-link { font-size: 1.2rem; margin: 10px 0; }
+            .hero { padding: 60px 0 100px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-img { height: 280px; width: 100%; }
+            .floating-cards-section { margin-top: -40px; padding-bottom: 60px; }
+            .cards-grid { grid-template-columns: 1fr; gap: 20px; }
+            .info-card { padding: 30px 20px; }
+            .section-header h2 { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .news-grid { grid-template-columns: 1fr; }
+            .acc-header { font-size: 1rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="top">
+        <div class="container nav-flex">
+            <div class="logo">
+                <i class="fas fa-church"></i> Ntra. Sra. de Fátima
+            </div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#inicio" class="nav-link" onclick="toggleMenu()">Inicio</a></li>
+                    <li><a href="#noticias" class="nav-link" onclick="toggleMenu()">Novedades</a></li>
+                    <li><a href="#sacramentos" class="nav-link" onclick="toggleMenu()">Sacramentos</a></li>
+                    <li><a href="#comunidad" class="nav-link" onclick="toggleMenu()">Horarios</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="sub-title">Bienvenidos a su casa</span>
+                <h1>Comunidad de Fe, Tradición y Esperanza.</h1>
+                <p class="lead-text">Bajo el amparo de María, construimos un espacio de encuentro sagrado para renovar el espíritu y servir al prójimo en el corazón de nuestro barrio.</p>
+                
+                <a href="https://wa.me/5491100000000" target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                </a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1543835728-385079a49c95?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Parroquia" class="hero-img">
+        </div>
+    </section>
+
+    <section id="comunidad" class="floating-cards-section">
+        <div class="container cards-grid">
+            <div class="info-card">
+                <div class="card-icon-box"><i class="far fa-clock"></i></div>
+                <h3>Horarios de Misa</h3>
+                <p><strong>Lun a Vie:</strong> 19:00 hs</p>
+                <p><strong>Sábados:</strong> 19:00 hs</p>
+                <p><strong>Domingos:</strong> 09:00 hs</p>
+            </div>
+            <div class="info-card">
+                <div class="card-icon-box"><i class="fas fa-comments"></i></div>
+                <h3>Secretaría</h3>
+                <p>Atención personalizada.</p>
+                <p><strong>Mar a Vie:</strong> 16:00 a 20:00 hs</p>
+            </div>
+            <div class="info-card">
+                <div class="card-icon-box"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>Cáritas</h3>
+                <p>Recepción de donaciones.</p>
+                <p><strong>Sábados:</strong> 10:00 a 12:00 hs</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sacramentos" class="section-padding accordion-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-title">Guía Pastoral</span>
+                <h2>Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="accordion-container">
+                <div class="acc-item">
+                    <button class="acc-header">
+                        <span><i class="fas fa-water" style="margin-right:15px; color: var(--gold-mute);"></i> Bautismos</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-content">
+                            <p>Se celebran el 2do y 4to domingo del mes a las 12:30 hs. Es requisito indispensable asistir a la charla pre-bautismal. Inscribirse en secretaría con DNI.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="acc-item">
+                    <button class="acc-header">
+                        <span><i class="fas fa-bread-slice" style="margin-right:15px; color: var(--gold-mute);"></i> Catequesis</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-content">
+                            <p>Iniciación cristiana para niños a partir de los 8 años. Las inscripciones se realizan anualmente durante el mes de Marzo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="acc-item">
+                    <button class="acc-header">
+                        <span><i class="fas fa-rings-wedding" style="margin-right:15px; color: var(--gold-mute);"></i> Matrimonio</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-content">
+                            <p>Reservar la fecha con 6 meses de antelación para coordinar el expediente matrimonial y el cursillo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="noticias" class="section-padding news-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-title">Actualidad</span>
+                <h2>Noticias Destacadas</h2>
+            </div>
+
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-img" style="background-image: url('https://source.unsplash.com/random/400x300/?catholic,church,celebration');">
+                        <div class="news-date">13 <span>MAY</span></div>
+                    </div>
+                    <div class="news-body">
+                        <span class="news-tag">Eventos</span>
+                        <h3>Fiestas Patronales</h3>
+                        <p>Nos preparamos para celebrar a nuestra Madre. Procesión y Misa Solemne presidida por el Obispo.</p>
+                        <a href="#" class="news-link">Leer más</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-img" style="background-image: url('https://source.unsplash.com/random/400x300/?charity,donation,food');">
+                        <div class="news-date">20 <span>DIC</span></div>
+                    </div>
+                    <div class="news-body">
+                        <span class="news-tag">Caridad</span>
+                        <h3>Colecta Navideña</h3>
+                        <p>Cáritas invita a colaborar con alimentos para la mesa navideña de las familias más necesitadas.</p>
+                        <a href="#" class="news-link">Cómo ayudar</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-img" style="background-image: url('https://source.unsplash.com/random/400x300/?youth,group,camp');">
+                        <div class="news-date">05 <span>ENE</span></div>
+                    </div>
+                    <div class="news-body">
+                        <span class="news-tag">Jóvenes</span>
+                        <h3>Misión de Verano</h3>
+                        <p>El grupo juvenil parte de misión. Acompañemos a nuestros jóvenes con la oración.</p>
+                        <a href="#" class="news-link">Ver fotos</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="color: var(--pure-white); margin-bottom: 20px;">
+                        <i class="fas fa-church" style="color: var(--gold-mute);"></i> Ntra. Sra. de Fátima
+                    </div>
+                    <p>Una comunidad arraigada en el Evangelio, con puertas abiertas para todos los que buscan la verdad y el amor de Cristo.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#sacramentos">Sacramentos</a></li>
+                        <li><a href="#noticias">Novedades</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul class="footer-links" style="color: #999;">
+                        <li><i class="fas fa-map-marker-alt" style="color: var(--gold-mute); margin-right: 10px;"></i> Calle Principal 123</li>
+                        <li><i class="fas fa-phone" style="color: var(--gold-mute); margin-right: 10px;"></i> (011) 4444-5555</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Parroquia Nuestra Señora de Fátima.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTopBtn" title="Subir"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        // 1. Menú Hamburguesa Móvil
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const hamburgerIcon = document.querySelector('.hamburger i');
+            
+            navMenu.classList.toggle('active');
+            
+            if(navMenu.classList.contains('active')) {
+                hamburgerIcon.classList.remove('fa-bars');
+                hamburgerIcon.classList.add('fa-times');
+            } else {
+                hamburgerIcon.classList.remove('fa-times');
+                hamburgerIcon.classList.add('fa-bars');
+            }
+        }
+
+        // 2. Lógica del Acordeón
+        const accHeaders = document.querySelectorAll('.acc-header');
+        accHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const currentlyActive = document.querySelector('.acc-header.active');
+                if (currentlyActive && currentlyActive !== header) {
+                    currentlyActive.classList.remove('active');
+                    currentlyActive.nextElementSibling.style.maxHeight = null;
+                }
+                header.classList.toggle('active');
+                const body = header.nextElementSibling;
+                if (header.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                } else {
+                    body.style.maxHeight = null;
+                }
+            });
+        });
+
+        // 3. Botón Volver Arriba
+        const backToTopBtn = document.getElementById("backToTopBtn");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+                backToTopBtn.style.display = "flex";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        };
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+    </script>
+</body>
+</html>
